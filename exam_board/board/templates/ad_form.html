@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block title %}{{ page_title }}{% endblock %}
+{% block content %}
+<h1>{{ page_title }}</h1>
+<form method="post" class="form">
+    <label>Заголовок
+        <input type="text" name="title" value="{{ form.get('title', '') }}">
+    </label>
+    <label>Описание
+        <textarea name="description" rows="6">{{ form.get('description', '') }}</textarea>
+    </label>
+    <label>Цена
+        <input type="text" name="price" inputmode="decimal" value="{{ form.get('price', '') }}">
+    </label>
+    <label>Категория
+        <select name="category_id">
+            <option value="">Выберите категорию</option>
+            {% for c in categories %}
+                <option value="{{ c.id }}" {% if form.get('category_id') == c.id|string %}selected{% endif %}>{{ c.name }}</option>
+            {% endfor %}
+        </select>
+    </label>
+    <button type="submit">{{ submit_text }}</button>
+</form>
+{% endblock %}

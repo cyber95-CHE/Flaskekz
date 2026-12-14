@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block title %}{{ ad.title }}{% endblock %}
+{% block content %}
+<article class="ad">
+    <h1>{{ ad.title }}</h1>
+    <p class="price">{{ '%.2f'|format(ad.price) }} ₸</p>
+    <p><span class="badge">{{ ad.category.name }}</span></p>
+    <p class="description">{{ ad.description or 'Описание не указано' }}</p>
+    <p class="meta">Автор: {{ ad.author.username }} · {{ ad.created_at.strftime('%d.%m.%Y %H:%M') }}</p>
+    {% if g.user and g.user.id == ad.user_id %}
+        <div class="actions">
+            <a class="button" href="{{ url_for('main.edit_ad', ad_id=ad.id) }}">Редактировать</a>
+            <form method="post" action="{{ url_for('main.delete_ad', ad_id=ad.id) }}" class="inline"
+                  onsubmit="return confirm('Удалить объявление?')">
+                <button type="submit" class="danger">Удалить</button>
+            </form>
+        </div>
+    {% endif %}
+</article>
+<p><a href="{{ url_for('main.index') }}">← Ко всем объявлениям</a></p>
+{% endblock %}

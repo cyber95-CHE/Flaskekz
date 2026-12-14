@@ -1,0 +1,7 @@
+{% extends 'base.html' %}
+{% block title %}Доступ запрещён{% endblock %}
+{% block content %}
+<h1>403 — доступ запрещён</h1>
+<p>Изменять и удалять можно только свои объявления.</p>
+<p><a href="{{ url_for('main.index') }}">Вернуться на главную</a></p>
+{% endblock %}
